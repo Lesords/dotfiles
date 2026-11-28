@@ -582,6 +582,23 @@ nnoremap q :q<cr>
 nnoremap ,h :history<cr>
 nnoremap <a-h> :history<cr>
 
+" ranger-family keymap alignment
+nnoremap zh :set dotfiles!<cr>
+nnoremap a :touch<space>
+" rhs hits the shadowed builtins; timeoutlen disambiguates a/al/av
+nnoremap al al
+nnoremap av av
+set timeoutlen=300
+nnoremap = cp
+nnoremap ~ :help<cr>
+" rhs is the builtin '=' (local filter)
+nnoremap f =
+nnoremap i e
+nnoremap e :edit<cr>
+nnoremap w :if layoutis('only') | vsplit | endif | view<cr>
+nnoremap <a-m> :set millerview!<cr>
+nnoremap <a-v> :if layoutis('only') | vsplit | else | only | endif<cr>
+
 fileviewer *.[ch],*.[ch]pp,*.[ch]xx bat --color always --wrap never --pager never %c -p
 fileviewer Makefile,*.sh bat --color always --wrap never --pager never %c -p
 " fileviewer *[^/],.*[^/] bat --color always --wrap never --pager never %c -p */

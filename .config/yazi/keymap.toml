@@ -6,6 +6,19 @@ prepend_keymap = [
     { on = "<BackTab>", run = "tab_switch -1 --relative", desc = "Prev tab" },
 
     { on = "<A-Enter>", run = "spot", desc = "Spot file" },
+
+    { on = [ "d", "d" ], run = "yank --cut", desc = "Cut the selected files" },
+    { on = [ "d", "D" ], run = "remove", desc = "Trash the selected files" },
+    { on = [ "c", "w" ], run = "rename --cursor=before_ext", desc = "Rename (cursor before ext)" },
+    { on = [ "z", "h" ], run = "hidden toggle", desc = "Toggle hidden files" },
+    { on = [ "z", "f" ], run = "plugin fzf", desc = "Jump to a file/directory via fzf" },
+    { on = [ "g", "t" ], run = "tab_switch 1 --relative", desc = "Next tab" },
+    { on = [ "g", "T" ], run = "tab_switch -1 --relative", desc = "Prev tab" },
+
+    { on = "=", run = "plugin chmod", desc = "Chmod on selected files" },
+
+    { on = "x", run = "noop" },
+    { on = "r", run = "noop" },
 ]
 
 append_keymap = [
@@ -13,6 +26,9 @@ append_keymap = [
     { on = "i", run = 'shell --block -- bat "$0" -p --paging=always', desc = "View with bat" },
     { on = "<C-o>", run = 'shell --block -- bash --login', desc = "Open new shell in yazi" },
     { on = "<C-w>", run = 'close', desc = "Close the current tab, or quit if it's last" },
+
+    { on = "A", run = "rename", desc = "Rename (cursor at end)" },
+    { on = "I", run = "rename --cursor=start", desc = "Rename (cursor at start)" },
 ]
 
 [spot]
