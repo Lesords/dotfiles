@@ -10,7 +10,7 @@ CURRENT_SESSION="$(tmux display -p '#{session_name}')"
 if echo "$CURRENT_SESSION" | grep -q "^floax-"; then
     # Inside popup → close it
     unset_bindings
-    tmux detach-client
+    tmux detach-client -s "$CURRENT_SESSION"
 else
     # Opening floax from origin session
     ORIGIN_SESSION="$CURRENT_SESSION"
@@ -32,3 +32,5 @@ else
         tmux_popup
     fi
 fi
+
+exit 0

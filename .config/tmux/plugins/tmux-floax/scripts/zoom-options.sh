@@ -18,7 +18,7 @@ resize() {
     fi
     tmux setenv -g FLOAX_WIDTH $((current_width+step))
     tmux setenv -g FLOAX_HEIGHT $((current_height+step))
-    tmux detach-client
+    tmux detach-client -s "$FLOAX_SESSION_NAME"
     tmux_popup
 }
 
@@ -27,7 +27,7 @@ full_screen() {
     require_origin_session || return 0
     tmux setenv -g FLOAX_WIDTH 100%
     tmux setenv -g FLOAX_HEIGHT 100%
-    tmux detach-client
+    tmux detach-client -s "$FLOAX_SESSION_NAME"
     tmux_popup
 }
 
@@ -36,7 +36,7 @@ reset_size() {
     require_origin_session || return 0
     tmux setenv -g FLOAX_WIDTH "$(tmux_option_or_fallback '@floax-width' '80%')" 
     tmux setenv -g FLOAX_HEIGHT "$(tmux_option_or_fallback '@floax-height' '80%')" 
-    tmux detach-client
+    tmux detach-client -s "$FLOAX_SESSION_NAME"
     tmux_popup
 }
 
@@ -76,7 +76,7 @@ change_popup_title() {
     cleanup_bindings_if_inactive || return 0
     require_origin_session || return 0
     tmux setenv -g FLOAX_TITLE "$1"
-    tmux detach-client
+    tmux detach-client -s "$FLOAX_SESSION_NAME"
     tmux_popup
 }
 
@@ -105,3 +105,5 @@ case "$1" in
         toggle_bindings
         ;;
 esac
+
+exit 0

@@ -39,7 +39,7 @@ embed_as_new_window() {
         tmux neww -d
     fi
     tmux movew -t "${ORIGIN_SESSION}:"
-    tmux detach-client
+    tmux detach-client -s "$FLOAX_SESSION_NAME"
 }
 
 embed_into_window() {
@@ -49,7 +49,7 @@ embed_into_window() {
     unset_bindings
     tmux neww -d
     tmux join-pane -t "${ORIGIN_SESSION}:${target}"
-    tmux detach-client
+    tmux detach-client -s "$FLOAX_SESSION_NAME"
 }
 
 pop() {
@@ -82,3 +82,5 @@ case "$action" in
         pop
         ;;
 esac
+
+exit 0
