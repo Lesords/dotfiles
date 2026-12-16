@@ -121,8 +121,21 @@ pop() {
         FLOAX_SESSION_NAME="$DEFAULT_SESSION_NAME"
     fi
 
+    ORIGIN_SESSION=$(envvar_value ORIGIN_SESSION)
+    POPUP_CLIENT=$(envvar_value FLOAX_POPUP_CLIENT)
+    if [ -n "$POPUP_CLIENT" ] && ! tmux list-clients -F '#{client_name}' 2>/dev/null | grep -qx "$POPUP_CLIENT"; then
+        POPUP_CLIENT=""
+    fi
+    if [ -z "$POPUP_CLIENT" ] && [ -n "$ORIGIN_SESSION" ]; then
+        POPUP_CLIENT=$(tmux list-clients -t "$ORIGIN_SESSION" -F '#{client_activity} #{client_name}' 2>/dev/null | sort -rn | head -1 | cut -d' ' -f2-)
+    fi
+    popup_args=()
+    if [ -n "$POPUP_CLIENT" ]; then
+        popup_args+=(-c "$POPUP_CLIENT")
+    fi
+
     tmux set-option -t "$FLOAX_SESSION_NAME" detach-on-destroy on
-    tmux popup \
+    tmux popup "${popup_args[@]}" \
         -S fg="$FLOAX_BORDER_COLOR" \
         -s fg="$FLOAX_TEXT_COLOR" \
         -T "$FLOAX_TITLE" \

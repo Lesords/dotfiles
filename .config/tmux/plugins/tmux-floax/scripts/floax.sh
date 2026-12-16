@@ -10,6 +10,7 @@ CURRENT_SESSION="$(tmux display -p '#{session_name}')"
 if echo "$CURRENT_SESSION" | grep -q "^floax-"; then
     # Inside popup → close it
     unset_bindings
+    tmux setenv -gu FLOAX_POPUP_CLIENT
     tmux detach-client -s "$CURRENT_SESSION"
 else
     # Opening floax from origin session
@@ -17,6 +18,7 @@ else
     FLOAX_SESSION_NAME="floax-${ORIGIN_SESSION}"
     tmux setenv -g FLOAX_SESSION_NAME "$FLOAX_SESSION_NAME"
     tmux setenv -g ORIGIN_SESSION "$ORIGIN_SESSION"
+    tmux setenv -g FLOAX_POPUP_CLIENT "$(tmux display-message -p '#{client_name}')"
     set_bindings
     if [ "$FLOAX_TITLE" = "$LOCKED_TITLE" ]; then
         tmux setenv -g FLOAX_TITLE "$DEFAULT_TITLE"
