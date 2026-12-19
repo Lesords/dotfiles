@@ -1,6 +1,6 @@
 {
   "$schema": "https://opencode.ai/config.json",
-  "model": "relay/kimi-k3",
+  "model": "relay/kimi-k3.1-pro",
   "provider": {
     "relay": {
       "name": "LAN 中转站 (190)",
@@ -21,8 +21,8 @@
             "max":  { "reasoningEffort": "max" }
           }
         },
-        "deepseek-v4-pro": {
-          "name": "DeepSeek V4 Pro",
+        "deepseek-v4-pro-0813": {
+          "name": "DeepSeek V4 Pro (0813)",
           "reasoning": true,
           "tool_call": true,
           "limit": { "context": 1000000, "output": 384000 },
@@ -61,8 +61,8 @@
             "max":   { "reasoningEffort": "max" }
           }
         },
-        "kimi-k3": {
-          "name": "Kimi K3",
+        "kimi-k3.1-pro": {
+          "name": "Kimi K3.1 Pro",
           "reasoning": true,
           "tool_call": true,
           "modalities": { "input": ["text", "image"] },
@@ -75,11 +75,51 @@
             "max":   { "reasoningEffort": "max" }
           }
         },
-        "qwen3.8-max": {
-          "name": "Qwen3.8 Max",
+        "qwen4-max": {
+          "name": "Qwen4 Max",
           "reasoning": true,
           "tool_call": true,
           "limit": { "context": 1000000, "output": 131072 },
+          "variants": {
+            "low":   { "reasoningEffort": "low" },
+            "medium":{ "reasoningEffort": "medium" },
+            "high":  { "reasoningEffort": "high" },
+            "xhigh": { "reasoningEffort": "xhigh" },
+            "max":   { "reasoningEffort": "max" }
+          }
+        },
+        "glm-5.4": {
+          "name": "GLM-5.4 (智谱)",
+          "reasoning": true,
+          "tool_call": true,
+          "modalities": { "input": ["text", "image"] },
+          "limit": { "context": 1000000, "output": 131072 },
+          "variants": {
+            "low":  { "reasoningEffort": "low" },
+            "high": { "reasoningEffort": "high" },
+            "max":  { "reasoningEffort": "max" }
+          }
+        },
+        "deepseek-v4.1-flash-1214": {
+          "name": "DeepSeek V4.1 Flash (1214)",
+          "reasoning": true,
+          "tool_call": true,
+          "modalities": { "input": ["text", "image"] },
+          "limit": { "context": 1000000, "output": 384000 },
+          "variants": {
+            "low":   { "reasoningEffort": "low" },
+            "medium":{ "reasoningEffort": "medium" },
+            "high":  { "reasoningEffort": "high" },
+            "xhigh": { "reasoningEffort": "xhigh" },
+            "max":   { "reasoningEffort": "max" }
+          }
+        },
+        "MiniMax/MiniMax-M4": {
+          "name": "MiniMax M4",
+          "reasoning": true,
+          "tool_call": true,
+          "modalities": { "input": ["text", "image"] },
+          "limit": { "context": 1000000, "output": 262144 },
           "variants": {
             "low":   { "reasoningEffort": "low" },
             "medium":{ "reasoningEffort": "medium" },
@@ -122,8 +162,29 @@
           "modalities": { "input": ["text", "image"] },
           "limit": { "context": 262144, "output": 262144 }
         },
-        "kimi/kimi-k3.1-pro": {
+        "kimi-k3.1-pro": {
           "name": "Kimi K3.1 Pro (77)",
+          "reasoning": true,
+          "tool_call": true,
+          "modalities": { "input": ["text", "image"] },
+          "limit": { "context": 1048576, "output": 131072 }
+        },
+        "glm-5.4": {
+          "name": "GLM-5.4 (77)",
+          "reasoning": true,
+          "tool_call": true,
+          "modalities": { "input": ["text", "image"] },
+          "limit": { "context": 1000000, "output": 131072 }
+        },
+        "MiniMax-M4": {
+          "name": "MiniMax M4 (77)",
+          "reasoning": true,
+          "tool_call": true,
+          "modalities": { "input": ["text", "image"] },
+          "limit": { "context": 1000000, "output": 262144 }
+        },
+        "kimi/kimi-k3.1-pro-highspeed": {
+          "name": "Kimi K3.1 Pro Highspeed (77)",
           "reasoning": true,
           "tool_call": true,
           "modalities": { "input": ["text", "image"] },
